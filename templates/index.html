@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AutomateTask Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #eee;
+        }
+        .error {
+            color: red;
+        }
+        .download-link {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .download-link:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 CSV Summary Report</h1>
+    <table>
+        <tr>
+            <th>Filename</th>
+            <th>Rows</th>
+            <th>Columns</th>
+            <th>Status</th>
+        </tr>
+        {% for file in summary %}
+        <tr>
+            <td>{{ file.filename }}</td>
+            <td>{{ file.rows }}</td>
+            <td>{{ file.columns }}</td>
+            {% if file.error %}
+            <td class="error">{{ file.error }}</td>
+            {% else %}
+            <td>✓</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/download" class="download-link">⬇️ Download Report</a>
+</body>
+</html>
